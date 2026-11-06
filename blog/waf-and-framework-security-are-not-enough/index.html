@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A WAF Cannot Fix a Broken Business Flow | Mehmet Can</title>
+  <meta name="description" content="Why WAFs and secure frameworks matter, but cannot protect a product from flaws in its own business rules.">
+  <style>
+    :root { color-scheme: dark; font-family: Abel, "Helvetica Neue", sans-serif; background: #080808; color: #eee; }
+    body { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding: 64px 24px; line-height: 1.7; }
+    a { color: #1af4a7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { margin-bottom: 48px; }
+    h1, h2, h3 { line-height: 1.25; color: #fff; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 8px; }
+    .eyebrow, time { color: #aaa; }
+    article { overflow-wrap: anywhere; }
+    article img { max-width: 100%; height: auto; }
+    article pre { overflow-x: auto; padding: 16px; background: #171717; }
+    article code { font-family: ui-monospace, monospace; }
+    article blockquote { margin-left: 0; padding-left: 16px; border-left: 2px solid #1af4a7; color: #bbb; }
+    .post { padding: 24px 0; border-top: 1px solid #333; }
+    .post h2 { margin: 8px 0; }
+    .byline { margin: 4px 0; color: #aaa; font-size: 0.95rem; }
+    .back { display: inline-block; margin-bottom: 24px; }
+    @media (max-width: 480px) { body { padding: 40px 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/blog/">&larr; Back to posts</a>
+  </header>
+  <main><p class="eyebrow"><time datetime="2026-11-06">2026-11-06</time></p>
+      <h1>A WAF Cannot Fix a Broken Business Flow</h1>
+      <p class="byline">By Mehmet Can</p>
+      <p>Why WAFs and secure frameworks matter, but cannot protect a product from flaws in its own business rules.</p>
+      <article><p>Web application firewalls and secure frameworks are important parts of a product's defense. They can help block known malicious traffic, reduce common implementation mistakes, and give teams safer defaults.</p>
+<p>But they cannot decide whether a product's business rules make sense.</p>
+<p>A request can be valid, authenticated, and well-formed, yet still trigger an outcome the business never intended. A discount may apply outside its intended conditions. A workflow may allow an action in the wrong order. An account change may not properly confirm who is allowed to make it. These are not necessarily failures of the framework or signs that a firewall is broken. They are failures to define and enforce the product's rules.</p>
+<h2>Security controls do not understand your product</h2>
+<p>A WAF generally sees requests and patterns. A framework provides building blocks for authentication, validation, and other common safeguards. Neither automatically knows what “one refund per eligible purchase” or “only the account owner can change this setting” means in a particular product.</p>
+<p>Those rules have to be made explicit in the application and checked where the relevant action happens. Hiding a button in the interface is not enough. Each sensitive operation needs to verify the user, the object, and the current state against the intended policy.</p>
+<h2>Why these flaws get overlooked</h2>
+<p>Business-flow vulnerabilities can be easy to miss because each individual step may appear to work as designed. Teams often test whether users can complete the happy path, while spending less time asking what should happen when actions are repeated, combined, delayed, or attempted in an unexpected order.</p>
+<p>Startups and established companies alike can prioritize shipping features and meeting deadlines. Infrastructure security tools are visible and easy to name, while reviewing product rules requires conversations across engineering, product, support, and operations. It can feel less urgent until a flaw affects money, customer data, or trust.</p>
+<p>The answer is not to dismiss WAFs or frameworks. It is to stop treating them as proof that the product itself is secure.</p>
+<h2>Start with the rules and invariants</h2>
+<p>For each sensitive workflow, teams should be able to describe who may perform each action, under what conditions, and how the product state is allowed to change. Then they can turn those expectations into server-side authorization checks and tests.</p>
+<p>Useful questions include:</p>
+<ul>
+<li>Can the action be repeated, and should repetition have the same effect?</li>
+<li>Does this action depend on the current owner, status, amount, or time?</li>
+<li>What should happen if two requests arrive close together?</li>
+<li>Can a user reach the same operation through another endpoint or interface?</li>
+<li>Is the outcome recorded and observable so unusual behavior can be investigated?</li>
+</ul>
+<p>Reviewing these questions during design and testing helps uncover assumptions before they become production incidents. The tests should cover not only successful use, but also boundary conditions, repeated requests, and unexpected sequences.</p>
+<h2>Defense in depth includes product logic</h2>
+<p>Secure infrastructure and frameworks help reduce risk. Good product security also requires clear business rules, careful authorization at the point of action, meaningful tests, and monitoring that helps teams notice unexpected outcomes.</p>
+<p>A WAF can help protect the edges of an application. A framework can help developers build it safely. But only the product team can define what the product is supposed to allow, and verify that every important flow follows those rules.</p>
+<p>Treating that work as part of building the product, rather than a task to postpone, protects more than systems. It protects customers, operations, and the business's ability to earn trust.</p>
+</article></main>
+</body>
+</html>
