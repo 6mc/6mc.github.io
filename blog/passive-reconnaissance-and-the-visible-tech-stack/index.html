@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passive Reconnaissance and the Cost of a Visible Tech Stack | Mehmet Can</title>
+  <meta name="description" content="Why public infrastructure, common technologies, and AI-assisted testing are making passive reconnaissance more important than ever.">
+  <style>
+    :root { color-scheme: dark; font-family: Abel, "Helvetica Neue", sans-serif; background: #080808; color: #eee; }
+    body { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding: 64px 24px; line-height: 1.7; }
+    a { color: #1af4a7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { margin-bottom: 48px; }
+    h1, h2, h3 { line-height: 1.25; color: #fff; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 8px; }
+    .eyebrow, time { color: #aaa; }
+    article { overflow-wrap: anywhere; }
+    article img { max-width: 100%; height: auto; }
+    article pre { overflow-x: auto; padding: 16px; background: #171717; }
+    article code { font-family: ui-monospace, monospace; }
+    article blockquote { margin-left: 0; padding-left: 16px; border-left: 2px solid #1af4a7; color: #bbb; }
+    .post { padding: 24px 0; border-top: 1px solid #333; }
+    .post h2 { margin: 8px 0; }
+    .byline { margin: 4px 0; color: #aaa; font-size: 0.95rem; }
+    .back { display: inline-block; margin-bottom: 24px; }
+    @media (max-width: 480px) { body { padding: 40px 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/blog/">&larr; Back to posts</a>
+  </header>
+  <main><p class="eyebrow"><time datetime="2026-11-30">2026-11-30</time></p>
+      <h1>Passive Reconnaissance and the Cost of a Visible Tech Stack</h1>
+      <p class="byline">By Mehmet Can</p>
+      <p>Why public infrastructure, common technologies, and AI-assisted testing are making passive reconnaissance more important than ever.</p>
+      <article><p>Modern hacking often starts before an attacker sends a single packet to a company. It begins with information that organizations already publish, expose, or leave visible through ordinary internet activity. This is passive reconnaissance: collecting and connecting public facts about a target without directly interacting with its systems.</p>
+<p>It has always been useful. Today, it is becoming more critical because hiding the technology behind a company is extremely difficult.</p>
+<p>Domain records, certificates, web headers, job descriptions, public repositories, software documentation, DNS history, cloud storage, customer applications, and third-party integrations reveal pieces of the stack. Attackers do not need perfect knowledge at the start. They build a picture, connect the pieces, and decide where further investigation is most likely to pay off.</p>
+<h2>Most of the stack is already public</h2>
+<p>Companies reveal technical choices for reasons that are usually legitimate.</p>
+<p>Web technology can be inferred from response patterns. Certificates expose domains and infrastructure relationships. Cloud and hosting providers leave recognizable services behind. Developers publish code examples, badges, issue reports, or configuration templates. Recruiters describe the exact frameworks, databases, and platforms used by engineering teams.</p>
+<p>Even when a company removes one detail, other signals remain. A business may hide a server's software banner and still disclose its programming language through an API format. It may avoid naming a database and still list the people, repositories, and cloud tools that support it.</p>
+<p>This does not mean every exposed detail is a vulnerability. It means reconnaissance turns scattered information into a shortlist of likely targets. Attackers can spend less time discovering what might exist and more time testing what is likely to exist.</p>
+<h2>Hiring for a stack can make that list more predictable</h2>
+<p>Job descriptions do more than announce open positions. They create a public map of a company's technology choices.</p>
+<p>Hiring for Java, Python, Go, JavaScript, Ruby, PHP, React, PostgreSQL, MongoDB, Kubernetes, or AWS is often framed as a demand for a rare, specific skill. In reality, the most important ability is usually the ability to learn. Programming languages share concepts and patterns. Variables, control flow, types, functions, concurrency, state, interfaces, and system boundaries appear in different forms across the industry.</p>
+<p>An experienced Python developer may learn Go quickly enough for the work. A strong Java developer may be productive in C#. A person who understands database design can often move between relational and document databases. The syntax changes. The engineering principles remain.</p>
+<p>Stack-specific hiring requirements can therefore be narrower than the actual technical problem requires. They also make the stack more visible. A company may advertise the language and database in the role, then repeat them in conference talks, repositories, architecture diagrams, and technical blog posts.</p>
+<p>The issue is not that companies should stop hiring for relevant experience. Specialized work matters, and some teams need deep knowledge of a platform. The issue is that experience with one technology is often treated as interchangeable for competence in none of the similar alternatives.</p>
+<p>A better first question is: <strong>Can this person reason about systems, learn unfamiliar tools, write maintainable code, and operate safely?</strong> Stack familiarity is a useful part of that answer, not the whole answer.</p>
+<h2>Familiar stacks become attractive targets</h2>
+<p>Common technologies receive more scrutiny. That is not inherently bad. Large communities find bugs, publish fixes, and improve tooling.</p>
+<p>It does mean that widely used stacks become a practical target category. Once attackers know that a company uses a particular framework, database, message broker, container platform, or cloud service, they can apply known classes of weaknesses and public configurations to that environment.</p>
+<p>The result is a compounding problem:</p>
+<ol>
+<li>Public information reveals the likely stack.</li>
+<li>Reconnaissance narrows the attack surface.</li>
+<li>Common frameworks and services provide reusable testing patterns.</li>
+<li>AI tools help test many combinations quickly.</li>
+<li>Vulnerabilities become easier to discover, validate, and prioritize for exploitation.</li>
+</ol>
+<p>AI-assisted penetration testing can reduce the time needed for repetitive discovery. It can generate request variations, inspect responses, correlate evidence, and suggest tests across more endpoints than a human operator could manually review in a short period. That improves the potential of defenders as well, when tools are used with authorization and realistic testing boundaries.</p>
+<p>But wider automation also creates a larger volume of findings. Teams may receive more reports from AI scanners, bug bounty submissions, dependency tools, and automated attack simulations. A greater number of findings is not the same as a proportionally larger number of critical risks. Organizations still need to establish reachability, exploitability, business impact, and whether the finding is an actual security boundary failure.</p>
+<h2>The attack surface keeps changing</h2>
+<p>The attack surface is not just the servers in an architecture diagram. It includes APIs, identity systems, software supply chains, CI/CD pipelines, cloud permissions, third-party services, generated artifacts, stale subdomains, forgotten environments, and user-facing workflows.</p>
+<p>AI also accelerates the creation of applications and integrations. Teams can add features, endpoints, prompts, plugins, and external dependencies faster than before. Each addition may be small, but the aggregate surface grows.</p>
+<p>The more automated the development process becomes, the more important it is to automate review. Security checks should happen at code generation, commit, build, deployment, and runtime. They should cover:</p>
+<ul>
+<li>Authentication and session boundaries</li>
+<li>Authorization and object-level access</li>
+<li>Secrets and environment configuration</li>
+<li>Dependency provenance</li>
+<li>Cloud permissions and network exposure</li>
+<li>Input handling and prompt boundaries</li>
+<li>API and integration behavior</li>
+<li>Logging and incident investigation</li>
+</ul>
+<p>Passive reconnaissance should inform that work. If attackers can discover an asset, team, technology, or workflow from public data, defenders should assume that information is also useful to an adversary.</p>
+<h2>Defending a visible stack</h2>
+<p>No organization can prevent every public clue from existing. It can reduce what those clues reveal and make the remaining surface harder to abuse.</p>
+<p>Useful defensive steps include maintaining an accurate external asset inventory, discovering shadow and forgotten environments, limiting DNS and certificate metadata where practical, reviewing public repositories for secrets and internal details, and controlling which infrastructure information appears in documentation and recruitment pages.</p>
+<p>Teams should also test the application as an external user. That means reviewing public endpoints, validation behavior, authentication flows, default configurations, and third-party dependencies. It means removing old subdomains and unused services instead of assuming that scanners cannot find them.</p>
+<p>At the organizational level, stack decisions need to be separated from stack visibility. Reducing public technical detail can add friction for attackers, but it cannot replace secure design. The stronger defense is a smaller, well-understood surface with tight access control and continuous testing.</p>
+<h2>From information to advantage</h2>
+<p>Passive reconnaissance became more critical because the cost of collecting information has fallen while the possible entry points have increased. Public stack information is abundant, common platforms are heavily researched, and AI can accelerate both defensive and offensive discovery.</p>
+<p>The answer is not to pretend that a technology stack can remain secret. It is to treat it as visible from the start.</p>
+<p>Companies should design for a world where attackers know their languages, databases, frameworks, cloud providers, and integration patterns. They should hire people who can reason across technologies rather than optimizing only for a familiar stack label. And they should defend the systems, permissions, and workflows that remain valuable even when the technology underneath is easy to guess.</p>
+</article></main>
+</body>
+</html>
